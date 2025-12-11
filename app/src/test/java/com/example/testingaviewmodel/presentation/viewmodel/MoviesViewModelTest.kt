@@ -3,7 +3,6 @@ package com.example.testingaviewmodel.presentation.viewmodel
 import com.example.testingaviewmodel.MainDispatcherRule
 import com.example.testingaviewmodel.domain.repository.MoviesRepository
 import com.example.testingaviewmodel.presentation.helper.MovieData
-import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -15,9 +14,8 @@ import org.mockito.kotlin.whenever
 
 
 class MoviesViewModelTest {
-    private val testDispatcher = StandardTestDispatcher()
     @get:Rule
-    val mainDispatcherRule = MainDispatcherRule(testDispatcher)
+    val mainDispatcherRule = MainDispatcherRule()
 
     // Create data members for repo and viewModel
     private lateinit var moviesRepo: MoviesRepository

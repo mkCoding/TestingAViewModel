@@ -18,9 +18,9 @@ import org.mockito.kotlin.whenever
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class UserTestViewModel {
-    private val testDispatcher = StandardTestDispatcher()
+
     @get:Rule
-    val mainDispatcherRule = MainDispatcherRule(testDispatcher)
+    val mainDispatcherRule = MainDispatcherRule()
 
 
     // creating data members for
@@ -28,7 +28,6 @@ class UserTestViewModel {
     // and viewmodel
     private lateinit var repo: UserRepository
     private lateinit var viewModel: UserViewModel
-    private lateinit var realRepo: UserRepository
 
     @Before
     fun setup(){
@@ -36,8 +35,6 @@ class UserTestViewModel {
         repo = Mockito.mock()
         viewModel = UserViewModel(repo)
 
-        // Real
-        realRepo= UserRepository()
     }
 
 
@@ -50,7 +47,7 @@ class UserTestViewModel {
 
         // Act - call method in your viewModel being tested
         viewModel.loadName()
-        advanceUntilIdle() // run the pending coroutine, loadName
+        advanceUntilIdle() // Run all queued coroutines and suspend until nothing is left.
 
         //Assert - Verify stateFlow output
         Assert.assertEquals("John", viewModel.name.value)
